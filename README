@@ -1,0 +1,77 @@
+# API REST de Gestión de Pedidos
+
+##  Descripción
+API REST desarrollada con Spring Boot para la gestión de clientes, productos y pedidos en una tienda.
+
+Permite:
+- Registrar clientes
+- Registrar productos
+- Crear pedidos con múltiples productos
+- Consultar pedidos por ID
+- Listar pedidos por cliente
+
+---
+
+##  Tecnologías usadas
+- Java 21
+- Spring Boot
+- Maven
+- PostgreSQL
+- Spring Data JPA
+- JUnit 5
+- Mockito
+- Hibernate Validator
+- Lombok
+
+---
+
+## Configuración de la base de datos (PostgreSQL)
+
+Ejecutar en PostgreSQL:
+
+--sql
+CREATE DATABASE db_pedidos;
+
+## Endpoints disponibles
+--Clientes
+ POST /api/clientes → Crear cliente
+ GET /api/clientes/{id} → Buscar cliente por ID
+
+--Productos
+  POST /api/productos → Crear producto
+  GET /api/productos → Listar productos
+
+--Pedidos
+  POST /api/pedidos → Crear pedido
+  GET /api/pedidos/{id} → Buscar pedido por ID
+  GET /api/pedidos/cliente/{clienteId} → Listar pedidos por cliente
+
+ ##Ejemplos de JSON
+ --Crear Cliente
+ {
+   "nombre": "Maria",
+   "apellido": "Lujan",
+   "dni": "26262656",
+   "correo": "maria.lujan@gmail.com"
+ }
+ --Crear producto
+ {
+   "nombre": "Mouse inalambrico",
+   "descripcion": "Bluetooth",
+   "precio": 80.00,
+   "stock": 10
+ }
+ --Crear pedido
+{
+  "clienteId": 1,
+  "items": [
+    {
+      "productoId": 1,
+      "cantidad": 2
+    },
+    {
+      "productoId": 2,
+      "cantidad": 1
+    }
+  ]
+}
